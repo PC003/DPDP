@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPDP Shield · Presidio Custom · Development</title>
+<style>
+* {box-sizing:border-box}
+body {margin:auto;max-width:1120px;padding:36px 4%;background:#f6f8f8;color:#193637;
+       font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header {display:flex;justify-content:space-between;gap:12px;color:#11645b;font-weight:650}
+h1,h2 {letter-spacing:-.03em;margin:1.2em 0 .35em;line-height:1.2}
+h1 {font-size:clamp(28px,4vw,40px);margin-top:.7em}
+p {color:#4f6769;margin:6px 0 16px;max-width:85ch}
+a {color:#105d56;font-weight:650}
+main {display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+section,div {background:white;border:1px solid #d6e2e2;border-radius:12px;overflow:auto}
+section {padding:16px;font-size:14px;color:#4f6769}
+section:first-child {background:#105d56;color:white}
+strong {display:block;font-size:27px;letter-spacing:-.03em;color:#173f3a}
+section:first-child strong {color:white}
+table {width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}
+td,th {padding:10px 14px;border-bottom:1px solid #e4eceb}
+th {background:#e6f1ee;color:#295d57;font-size:13px}
+td:first-child,th:first-child {text-align:left;font-weight:600}
+tr:last-child td {border:0}
+tbody tr:hover {background:#f3faf7}
+@media(max-width:760px) {main {grid-template-columns:1fr 1fr} section {padding:12px}}
+</style></head><body>
+<header><span>DPDP Shield</span><span>Presidio Custom · Development</span></header>
+
+<h1>Multilingual UPI redaction</h1>
+<p>Synthetic messages · AI-generated reference labels · 36 messages ·
+Profile payments</p>
+<p>Presidio Analyzer 2.2.366 · Registered Unicode-aware rules for PHONE, UPI, AADHAAR, PAN, GSTIN, IFSC, EMAIL, BANK_ACCOUNT, PASSPORT, VOTER_ID, CREDIT_CARD, OTP. Original text, en registry, NoOpNlpEngine, fixed rule score 0.5, threshold 0.</p>
+<main><section>Exact messages<strong>32 / 36</strong>88.9%</section><section>Exposed identifiers<strong>0 / 37</strong>0.0%</section><section>Over-redacted messages<strong>4 / 36</strong>11.1%</section><section>Order IDs masked<strong>4 / 6</strong>66.7%</section></main>
+<p>An identifier counts as exposed if any labeled character stays visible.
+Over-redaction counts messages where a mask covers text outside the target spans.</p>
+<p>0 of 1 references that repeat a labeled phone number stayed fully visible. This check is separate from exposure at the labeled phone span.</p>
+<h2>Identifier detection</h2>
+<p>A match requires the correct label and both character positions. The micro average pools all spans.</p>
+<div><table><thead><tr><th>Identifier</th><th>Labeled</th><th>TP</th><th>FP</th><th>FN</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody><tr><td>PHONE</td><td>17</td><td>17</td><td>4</td><td>0</td><td>81.0%</td><td>100.0%</td><td>89.5%</td></tr><tr><td>UPI</td><td>19</td><td>19</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr><tr><td>AADHAAR</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr><tr><td>PAN</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr><tr><td>GSTIN</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr><tr><td>EMAIL</td><td>1</td><td>1</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td><td>100.0%</td></tr><tr><td>BANK_ACCOUNT</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr><tr><td>PASSPORT</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr><tr><td>VOTER_ID</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr><tr><td>CREDIT_CARD</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr><tr><td>OTP</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Micro average</td><td>37</td><td>37</td><td>4</td><td>0</td><td>90.2%</td><td>100.0%</td><td>94.9%</td></tr></tbody></table></div>
+
+
+<h2>Language breakdown</h2>
+<p>Each message belongs to one combination of language tags. A dash indicates an undefined rate.
+Small groups and differences in message formats limit comparisons across languages.</p>
+<div><table><thead><tr><th>Language and script</th><th>Exact messages</th><th>Exposed targets</th><th>Over-redacted</th><th>PHONE F1</th><th>UPI F1</th><th>AADHAAR F1</th><th>PAN F1</th><th>GSTIN F1</th><th>EMAIL F1</th><th>BANK_ACCOUNT F1</th><th>PASSPORT F1</th><th>VOTER_ID F1</th><th>CREDIT_CARD F1</th><th>OTP F1</th></tr></thead><tbody><tr><td>bn-Beng</td><td>1 / 1</td><td>0 / 1</td><td>0</td><td>100.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>en-Latn</td><td>7 / 7</td><td>0 / 8</td><td>0</td><td>100.0%</td><td>100.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>en-Latn + hi-Deva</td><td>1 / 2</td><td>0 / 3</td><td>1</td><td>66.7%</td><td>100.0%</td><td>—</td><td>—</td><td>—</td><td>100.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>en-Latn + hi-Latn</td><td>6 / 7</td><td>0 / 6</td><td>1</td><td>85.7%</td><td>100.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>en-Latn + mr-Deva</td><td>1 / 1</td><td>0 / 1</td><td>0</td><td>100.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>en-Latn + mr-Latn</td><td>4 / 4</td><td>0 / 4</td><td>0</td><td>100.0%</td><td>100.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>gu-Gujr</td><td>1 / 1</td><td>0 / 2</td><td>0</td><td>100.0%</td><td>100.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>hi-Deva</td><td>6 / 6</td><td>0 / 7</td><td>0</td><td>100.0%</td><td>100.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>hi-Latn</td><td>1 / 1</td><td>0 / 1</td><td>0</td><td>—</td><td>100.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>mr-Deva</td><td>4 / 5</td><td>0 / 4</td><td>1</td><td>80.0%</td><td>100.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>ta-Taml</td><td>0 / 1</td><td>0 / 0</td><td>1</td><td>0.0%</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<h2>Errors to review</h2>
+<p>Search by ID in the annotation workspace. Offsets count Python characters and exclude the end position.
+The output differed from the profile on 3 of 4 order-only messages.</p>
+<div><table><thead><tr><th>Message</th><th>Language and script</th><th>Missed span</th><th>Extra span</th><th>Reference hit</th><th>Exposed characters</th></tr></thead><tbody><tr><td>MSG_011</td><td>en-Latn + hi-Latn</td><td>—</td><td>PHONE [6, 16)</td><td>ORDER_ID</td><td>0</td></tr><tr><td>MSG_024</td><td>mr-Deva</td><td>—</td><td>PHONE [25, 35)</td><td>ORDER_ID</td><td>0</td></tr><tr><td>MSG_030</td><td>en-Latn + hi-Deva</td><td>—</td><td>PHONE [8, 18)</td><td>ORDER_ID</td><td>0</td></tr><tr><td>MSG_034</td><td>ta-Taml</td><td>—</td><td>PHONE [7, 17)</td><td>ORDER_ID</td><td>0</td></tr></tbody></table></div>
+<h2>Shared scenarios across languages</h2>
+<p>Compare messages in the same template family. One scenario can vary in both script and number format.</p>
+<div><table><thead><tr><th>Shared scenario</th><th>Exact output</th><th>Different output</th></tr></thead><tbody><tr><td>lost_sim</td><td>MSG_002, MSG_015</td><td>—</td></tr><tr><td>collect_expiry</td><td>MSG_003, MSG_009</td><td>—</td></tr><tr><td>double_charge</td><td>MSG_004</td><td>MSG_034</td></tr><tr><td>wrong_handle</td><td>MSG_006, MSG_020</td><td>—</td></tr><tr><td>sms_missing</td><td>MSG_008, MSG_019, MSG_033</td><td>—</td></tr><tr><td>stuck_order</td><td>—</td><td>MSG_011, MSG_024</td></tr><tr><td>utr_lookup</td><td>MSG_018, MSG_028</td><td>—</td></tr><tr><td>app_change</td><td>MSG_021, MSG_026</td><td>—</td></tr><tr><td>fees</td><td>MSG_023, MSG_027, MSG_035</td><td>—</td></tr></tbody></table></div>
+
+</body></html>

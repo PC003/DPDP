@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DPDP Shield · Annotation workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/editor.js"></script>
+</head>
+<body>
+  <header>
+    <span class="logo" aria-hidden="true">S</span>
+    <strong>DPDP Shield</strong>
+    <span class="subtitle">Annotation workspace</span>
+    <button class="primary" id="new" disabled>＋ New message</button>
+  </header>
+  <main>
+    <aside>
+      <div class="tabs">
+        <button id="development" aria-pressed="true">Development</button>
+        <button id="evaluation" aria-pressed="false">Evaluation</button>
+      </div>
+      <input id="search" type="search" aria-label="Search messages" placeholder="Search text, ID or language">
+      <div id="count"></div>
+      <nav id="records" aria-label="Messages"></nav>
+    </aside>
+    <section id="workspace" aria-label="Annotation editor">
+      <div class="toolbar">
+        <h1 id="title">Loading…</h1>
+        <span id="languages"></span>
+        <div class="pages">
+          <button id="prev" aria-label="Previous message" disabled>‹</button>
+          <span id="position"></span>
+          <button id="next" aria-label="Next message" disabled>›</button>
+        </div>
+      </div>
+      <p id="notice" role="status"></p>
+      <div id="editor" hidden>
+        <article>
+          <h2>Original message</h2>
+          <p id="message" class="sample" tabindex="0" dir="auto"></p>
+          <div id="tools">
+            <div id="help" aria-live="polite">Select text above, then choose a label.</div>
+            <div id="choices"></div>
+            <details>
+              <summary>Manual labels · automatic detection pending</summary>
+              <div id="manual"></div>
+            </details>
+          </div>
+        </article>
+        <article class="preview">
+          <h2>Redaction preview · default label actions</h2>
+          <p id="preview" class="sample" dir="auto"></p>
+        </article>
+        <section class="labels">
+          <div class="toolbar">
+            <h2>Annotations <span id="total"></span></h2>
+            <button id="clear">Clear labels</button>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <footer>
+          <span id="state"></span>
+          <button id="reset">Reset</button>
+          <button class="primary" id="save">Save labels</button>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <dialog id="dialog">
+    <form id="form">
+      <h1>New development message</h1>
+      <label>Synthetic support message<textarea name="text" required rows="4" dir="auto"></textarea></label>
+      <label>Language tags, separated by commas<input name="languages" placeholder="hi-Latn, en-Latn" required></label>
+      <label>Template family<input name="template" placeholder="merchant_query" pattern="[a-z][a-z0-9_]*" required></label>
+      <p id="formError" role="alert"></p>
+      <footer><button type="button" id="cancel">Cancel</button><button class="primary">Start labeling</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>

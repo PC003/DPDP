@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DPDP Shield V1 synthetic UPI support message",
+  "description": "Validate one decoded JSONL record at a time. Cross-field checks are described in labeling_guidelines.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "template_id", "languages", "text", "entities", "expected_redacted_text"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique across both splits. EX identifiers are reserved for worked examples.",
+      "pattern": "^(MSG|EX)_[0-9]{3,}$"
+    },
+    "template_id": {
+      "type": "string",
+      "description": "Shared by translations and close variants of one message.",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "languages": {
+      "type": "array",
+      "description": "Language and script tags in order of first occurrence, such as mr-Deva or hi-Latn.",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2,3}-[A-Z][a-z]{3}$"
+      }
+    },
+    "text": {
+      "type": "string",
+      "description": "Original synthetic message before Unicode normalization.",
+      "pattern": "\\S"
+    },
+    "entities": {
+      "type": "array",
+      "description": "Registered annotations in reading order. Sync the label enum with python -m tools.sync_schemas.",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "start", "end"],
+        "properties": {
+          "type": { "enum": ["PHONE", "UPI", "ORDER_ID", "TRANSACTION_ID", "AADHAAR", "PAN", "GSTIN", "IFSC", "EMAIL", "BANK_ACCOUNT", "PASSPORT", "VOTER_ID", "CREDIT_CARD", "OTP"] },
+          "start": { "type": "integer", "minimum": 0, "description": "First Python character index, inclusive." },
+          "end": { "type": "integer", "minimum": 1, "description": "First Python character index after the span." }
+        }
+      }
+    },
+    "expected_redacted_text": {
+      "type": "string",
+      "description": "Reviewed output using the registry's default actions and placeholders.",
+      "pattern": "\\S"
+    }
+  }
+}

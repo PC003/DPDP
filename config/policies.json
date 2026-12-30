@@ -1,0 +1,11 @@
+{
+  "payments": {},
+  "strict": {
+    "actions": {
+      "ORDER_ID": "REDACT",
+      "TRANSACTION_ID": "REDACT",
+      "IFSC": "REDACT",
+      "GSTIN": "REDACT"
+    }
+  }
+}

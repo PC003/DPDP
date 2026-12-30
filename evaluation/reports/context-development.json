@@ -1,0 +1,2080 @@
+{
+  "detector": "Context rules",
+  "description": "Presidio Custom with multilingual rules. Only an exact reference prediction on a continuous ten-digit PHONE span can remove its mask. Unknown or conflicting evidence keeps the original mask.",
+  "split": "development",
+  "profile": "payments",
+  "overall": {
+    "messages": 36,
+    "targets": 37,
+    "exposed_targets": 0,
+    "exposed_characters": 0,
+    "extra_masked_characters": 0,
+    "over_redacted_messages": 0,
+    "exact_messages": 36,
+    "orders": 6,
+    "masked_orders": 0,
+    "order_errors": 0,
+    "phone_copies": 1,
+    "visible_phone_copies": 1,
+    "order_only": 4,
+    "altered_order_only": 0,
+    "exact_match_rate": 1.0,
+    "leakage_rate": 0.0,
+    "over_redaction_rate": 0.0,
+    "order_id_error_rate": 0.0,
+    "masked_order_rate": 0.0,
+    "order_only_error_rate": 0.0,
+    "micro": {
+      "support": 37,
+      "tp": 37,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "entities": {
+      "PHONE": {
+        "support": 17,
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "UPI": {
+        "support": 19,
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "AADHAAR": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "PAN": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "GSTIN": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "EMAIL": {
+        "support": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "BANK_ACCOUNT": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "PASSPORT": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "VOTER_ID": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "CREDIT_CARD": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "OTP": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    }
+  },
+  "languages": {
+    "bn-Beng": {
+      "messages": 1,
+      "targets": 1,
+      "exposed_targets": 0,
+      "exposed_characters": 0,
+      "extra_masked_characters": 0,
+      "over_redacted_messages": 0,
+      "exact_messages": 1,
+      "orders": 0,
+      "masked_orders": 0,
+      "order_errors": 0,
+      "phone_copies": 0,
+      "visible_phone_copies": 0,
+      "order_only": 0,
+      "altered_order_only": 0,
+      "exact_match_rate": 1.0,
+      "leakage_rate": 0.0,
+      "over_redaction_rate": 0.0,
+      "order_id_error_rate": null,
+      "masked_order_rate": null,
+      "order_only_error_rate": null,
+      "micro": {
+        "support": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entities": {
+        "PHONE": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPI": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "AADHAAR": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PAN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "GSTIN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "EMAIL": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "BANK_ACCOUNT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PASSPORT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "VOTER_ID": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CREDIT_CARD": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "OTP": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "en-Latn": {
+      "messages": 7,
+      "targets": 8,
+      "exposed_targets": 0,
+      "exposed_characters": 0,
+      "extra_masked_characters": 0,
+      "over_redacted_messages": 0,
+      "exact_messages": 7,
+      "orders": 1,
+      "masked_orders": 0,
+      "order_errors": 0,
+      "phone_copies": 0,
+      "visible_phone_copies": 0,
+      "order_only": 1,
+      "altered_order_only": 0,
+      "exact_match_rate": 1.0,
+      "leakage_rate": 0.0,
+      "over_redaction_rate": 0.0,
+      "order_id_error_rate": 0.0,
+      "masked_order_rate": 0.0,
+      "order_only_error_rate": 0.0,
+      "micro": {
+        "support": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entities": {
+        "PHONE": {
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPI": {
+          "support": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AADHAAR": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PAN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "GSTIN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "EMAIL": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "BANK_ACCOUNT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PASSPORT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "VOTER_ID": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CREDIT_CARD": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "OTP": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "en-Latn + hi-Deva": {
+      "messages": 2,
+      "targets": 3,
+      "exposed_targets": 0,
+      "exposed_characters": 0,
+      "extra_masked_characters": 0,
+      "over_redacted_messages": 0,
+      "exact_messages": 2,
+      "orders": 1,
+      "masked_orders": 0,
+      "order_errors": 0,
+      "phone_copies": 1,
+      "visible_phone_copies": 1,
+      "order_only": 0,
+      "altered_order_only": 0,
+      "exact_match_rate": 1.0,
+      "leakage_rate": 0.0,
+      "over_redaction_rate": 0.0,
+      "order_id_error_rate": 0.0,
+      "masked_order_rate": 0.0,
+      "order_only_error_rate": null,
+      "micro": {
+        "support": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entities": {
+        "PHONE": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPI": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AADHAAR": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PAN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "GSTIN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "EMAIL": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "BANK_ACCOUNT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PASSPORT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "VOTER_ID": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CREDIT_CARD": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "OTP": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "en-Latn + hi-Latn": {
+      "messages": 7,
+      "targets": 6,
+      "exposed_targets": 0,
+      "exposed_characters": 0,
+      "extra_masked_characters": 0,
+      "over_redacted_messages": 0,
+      "exact_messages": 7,
+      "orders": 1,
+      "masked_orders": 0,
+      "order_errors": 0,
+      "phone_copies": 0,
+      "visible_phone_copies": 0,
+      "order_only": 1,
+      "altered_order_only": 0,
+      "exact_match_rate": 1.0,
+      "leakage_rate": 0.0,
+      "over_redaction_rate": 0.0,
+      "order_id_error_rate": 0.0,
+      "masked_order_rate": 0.0,
+      "order_only_error_rate": 0.0,
+      "micro": {
+        "support": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entities": {
+        "PHONE": {
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPI": {
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AADHAAR": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PAN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "GSTIN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "EMAIL": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "BANK_ACCOUNT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PASSPORT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "VOTER_ID": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CREDIT_CARD": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "OTP": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "en-Latn + mr-Deva": {
+      "messages": 1,
+      "targets": 1,
+      "exposed_targets": 0,
+      "exposed_characters": 0,
+      "extra_masked_characters": 0,
+      "over_redacted_messages": 0,
+      "exact_messages": 1,
+      "orders": 0,
+      "masked_orders": 0,
+      "order_errors": 0,
+      "phone_copies": 0,
+      "visible_phone_copies": 0,
+      "order_only": 0,
+      "altered_order_only": 0,
+      "exact_match_rate": 1.0,
+      "leakage_rate": 0.0,
+      "over_redaction_rate": 0.0,
+      "order_id_error_rate": null,
+      "masked_order_rate": null,
+      "order_only_error_rate": null,
+      "micro": {
+        "support": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entities": {
+        "PHONE": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPI": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "AADHAAR": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PAN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "GSTIN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "EMAIL": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "BANK_ACCOUNT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PASSPORT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "VOTER_ID": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CREDIT_CARD": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "OTP": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "en-Latn + mr-Latn": {
+      "messages": 4,
+      "targets": 4,
+      "exposed_targets": 0,
+      "exposed_characters": 0,
+      "extra_masked_characters": 0,
+      "over_redacted_messages": 0,
+      "exact_messages": 4,
+      "orders": 0,
+      "masked_orders": 0,
+      "order_errors": 0,
+      "phone_copies": 0,
+      "visible_phone_copies": 0,
+      "order_only": 0,
+      "altered_order_only": 0,
+      "exact_match_rate": 1.0,
+      "leakage_rate": 0.0,
+      "over_redaction_rate": 0.0,
+      "order_id_error_rate": null,
+      "masked_order_rate": null,
+      "order_only_error_rate": null,
+      "micro": {
+        "support": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entities": {
+        "PHONE": {
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPI": {
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AADHAAR": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PAN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "GSTIN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "EMAIL": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "BANK_ACCOUNT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PASSPORT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "VOTER_ID": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CREDIT_CARD": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "OTP": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "gu-Gujr": {
+      "messages": 1,
+      "targets": 2,
+      "exposed_targets": 0,
+      "exposed_characters": 0,
+      "extra_masked_characters": 0,
+      "over_redacted_messages": 0,
+      "exact_messages": 1,
+      "orders": 0,
+      "masked_orders": 0,
+      "order_errors": 0,
+      "phone_copies": 0,
+      "visible_phone_copies": 0,
+      "order_only": 0,
+      "altered_order_only": 0,
+      "exact_match_rate": 1.0,
+      "leakage_rate": 0.0,
+      "over_redaction_rate": 0.0,
+      "order_id_error_rate": null,
+      "masked_order_rate": null,
+      "order_only_error_rate": null,
+      "micro": {
+        "support": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entities": {
+        "PHONE": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPI": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AADHAAR": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PAN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "GSTIN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "EMAIL": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "BANK_ACCOUNT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PASSPORT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "VOTER_ID": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CREDIT_CARD": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "OTP": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "hi-Deva": {
+      "messages": 6,
+      "targets": 7,
+      "exposed_targets": 0,
+      "exposed_characters": 0,
+      "extra_masked_characters": 0,
+      "over_redacted_messages": 0,
+      "exact_messages": 6,
+      "orders": 0,
+      "masked_orders": 0,
+      "order_errors": 0,
+      "phone_copies": 0,
+      "visible_phone_copies": 0,
+      "order_only": 0,
+      "altered_order_only": 0,
+      "exact_match_rate": 1.0,
+      "leakage_rate": 0.0,
+      "over_redaction_rate": 0.0,
+      "order_id_error_rate": null,
+      "masked_order_rate": null,
+      "order_only_error_rate": null,
+      "micro": {
+        "support": 7,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entities": {
+        "PHONE": {
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPI": {
+          "support": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AADHAAR": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PAN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "GSTIN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "EMAIL": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "BANK_ACCOUNT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PASSPORT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "VOTER_ID": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CREDIT_CARD": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "OTP": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "hi-Latn": {
+      "messages": 1,
+      "targets": 1,
+      "exposed_targets": 0,
+      "exposed_characters": 0,
+      "extra_masked_characters": 0,
+      "over_redacted_messages": 0,
+      "exact_messages": 1,
+      "orders": 1,
+      "masked_orders": 0,
+      "order_errors": 0,
+      "phone_copies": 0,
+      "visible_phone_copies": 0,
+      "order_only": 0,
+      "altered_order_only": 0,
+      "exact_match_rate": 1.0,
+      "leakage_rate": 0.0,
+      "over_redaction_rate": 0.0,
+      "order_id_error_rate": 0.0,
+      "masked_order_rate": 0.0,
+      "order_only_error_rate": null,
+      "micro": {
+        "support": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entities": {
+        "PHONE": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "UPI": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AADHAAR": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PAN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "GSTIN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "EMAIL": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "BANK_ACCOUNT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PASSPORT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "VOTER_ID": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CREDIT_CARD": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "OTP": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "mr-Deva": {
+      "messages": 5,
+      "targets": 4,
+      "exposed_targets": 0,
+      "exposed_characters": 0,
+      "extra_masked_characters": 0,
+      "over_redacted_messages": 0,
+      "exact_messages": 5,
+      "orders": 1,
+      "masked_orders": 0,
+      "order_errors": 0,
+      "phone_copies": 0,
+      "visible_phone_copies": 0,
+      "order_only": 1,
+      "altered_order_only": 0,
+      "exact_match_rate": 1.0,
+      "leakage_rate": 0.0,
+      "over_redaction_rate": 0.0,
+      "order_id_error_rate": 0.0,
+      "masked_order_rate": 0.0,
+      "order_only_error_rate": 0.0,
+      "micro": {
+        "support": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "entities": {
+        "PHONE": {
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "UPI": {
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AADHAAR": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PAN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "GSTIN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "EMAIL": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "BANK_ACCOUNT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PASSPORT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "VOTER_ID": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CREDIT_CARD": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "OTP": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "ta-Taml": {
+      "messages": 1,
+      "targets": 0,
+      "exposed_targets": 0,
+      "exposed_characters": 0,
+      "extra_masked_characters": 0,
+      "over_redacted_messages": 0,
+      "exact_messages": 1,
+      "orders": 1,
+      "masked_orders": 0,
+      "order_errors": 0,
+      "phone_copies": 0,
+      "visible_phone_copies": 0,
+      "order_only": 1,
+      "altered_order_only": 0,
+      "exact_match_rate": 1.0,
+      "leakage_rate": null,
+      "over_redaction_rate": 0.0,
+      "order_id_error_rate": 0.0,
+      "masked_order_rate": 0.0,
+      "order_only_error_rate": 0.0,
+      "micro": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "entities": {
+        "PHONE": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "UPI": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "AADHAAR": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PAN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "GSTIN": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "EMAIL": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "BANK_ACCOUNT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "PASSPORT": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "VOTER_ID": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "CREDIT_CARD": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "OTP": {
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    }
+  },
+  "multilingual_families": {
+    "lost_sim": [
+      {
+        "id": "MSG_002",
+        "language": "en-Latn",
+        "exact": true
+      },
+      {
+        "id": "MSG_015",
+        "language": "hi-Deva",
+        "exact": true
+      }
+    ],
+    "collect_expiry": [
+      {
+        "id": "MSG_003",
+        "language": "en-Latn",
+        "exact": true
+      },
+      {
+        "id": "MSG_009",
+        "language": "en-Latn + hi-Latn",
+        "exact": true
+      }
+    ],
+    "double_charge": [
+      {
+        "id": "MSG_004",
+        "language": "en-Latn",
+        "exact": true
+      },
+      {
+        "id": "MSG_034",
+        "language": "ta-Taml",
+        "exact": true
+      }
+    ],
+    "wrong_handle": [
+      {
+        "id": "MSG_006",
+        "language": "en-Latn",
+        "exact": true
+      },
+      {
+        "id": "MSG_020",
+        "language": "hi-Deva",
+        "exact": true
+      }
+    ],
+    "sms_missing": [
+      {
+        "id": "MSG_008",
+        "language": "en-Latn + hi-Latn",
+        "exact": true
+      },
+      {
+        "id": "MSG_019",
+        "language": "hi-Deva",
+        "exact": true
+      },
+      {
+        "id": "MSG_033",
+        "language": "bn-Beng",
+        "exact": true
+      }
+    ],
+    "stuck_order": [
+      {
+        "id": "MSG_011",
+        "language": "en-Latn + hi-Latn",
+        "exact": true
+      },
+      {
+        "id": "MSG_024",
+        "language": "mr-Deva",
+        "exact": true
+      }
+    ],
+    "utr_lookup": [
+      {
+        "id": "MSG_018",
+        "language": "hi-Deva",
+        "exact": true
+      },
+      {
+        "id": "MSG_028",
+        "language": "en-Latn + mr-Latn",
+        "exact": true
+      }
+    ],
+    "app_change": [
+      {
+        "id": "MSG_021",
+        "language": "mr-Deva",
+        "exact": true
+      },
+      {
+        "id": "MSG_026",
+        "language": "en-Latn + mr-Latn",
+        "exact": true
+      }
+    ],
+    "fees": [
+      {
+        "id": "MSG_023",
+        "language": "mr-Deva",
+        "exact": true
+      },
+      {
+        "id": "MSG_027",
+        "language": "en-Latn + mr-Latn",
+        "exact": true
+      },
+      {
+        "id": "MSG_035",
+        "language": "gu-Gujr",
+        "exact": true
+      }
+    ]
+  },
+  "errors": [],
+  "context": {
+    "labeled": 27,
+    "decided": 16,
+    "correct": 16,
+    "unknown": 10,
+    "missed": 1,
+    "unmatched": 0,
+    "coverage": 0.5925925925925926,
+    "accuracy_when_decided": 1.0,
+    "cases": [
+      {
+        "id": "MSG_001",
+        "start": 75,
+        "end": 86,
+        "expected": "PHONE",
+        "predicted_label": "UNKNOWN",
+        "reason": "no_cue",
+        "evidence": []
+      },
+      {
+        "id": "MSG_002",
+        "start": 53,
+        "end": 70,
+        "expected": "PHONE",
+        "predicted_label": "PHONE",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "PHONE",
+            "phrase": "registered number",
+            "direction": "left",
+            "distance": 1
+          }
+        ]
+      },
+      {
+        "id": "MSG_004",
+        "start": 23,
+        "end": 33,
+        "expected": "ORDER_ID",
+        "predicted_label": "ORDER_ID",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "ORDER_ID",
+            "phrase": "order",
+            "direction": "left",
+            "distance": 0
+          }
+        ]
+      },
+      {
+        "id": "MSG_007",
+        "start": 55,
+        "end": 68,
+        "expected": "PHONE",
+        "predicted_label": "UNKNOWN",
+        "reason": "no_cue",
+        "evidence": []
+      },
+      {
+        "id": "MSG_008",
+        "start": 18,
+        "end": 29,
+        "expected": "PHONE",
+        "predicted_label": "PHONE",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "PHONE",
+            "phrase": "sms",
+            "direction": "right",
+            "distance": 1
+          }
+        ]
+      },
+      {
+        "id": "MSG_010",
+        "start": 43,
+        "end": 54,
+        "expected": "PHONE",
+        "predicted_label": "UNKNOWN",
+        "reason": "no_cue",
+        "evidence": []
+      },
+      {
+        "id": "MSG_011",
+        "start": 6,
+        "end": 16,
+        "expected": "ORDER_ID",
+        "predicted_label": "ORDER_ID",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "ORDER_ID",
+            "phrase": "order",
+            "direction": "left",
+            "distance": 0
+          }
+        ]
+      },
+      {
+        "id": "MSG_012",
+        "start": 23,
+        "end": 33,
+        "expected": "PHONE",
+        "predicted_label": "UNKNOWN",
+        "reason": "no_cue",
+        "evidence": []
+      },
+      {
+        "id": "MSG_015",
+        "start": 38,
+        "end": 49,
+        "expected": "PHONE",
+        "predicted_label": "UNKNOWN",
+        "reason": "no_cue",
+        "evidence": []
+      },
+      {
+        "id": "MSG_017",
+        "start": 57,
+        "end": 67,
+        "expected": "PHONE",
+        "predicted_label": "PHONE",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "PHONE",
+            "phrase": "\u092e\u0947\u0930\u0947 \u0928\u0902\u092c\u0930",
+            "direction": "left",
+            "distance": 0
+          }
+        ]
+      },
+      {
+        "id": "MSG_018",
+        "start": 33,
+        "end": 45,
+        "expected": "TRANSACTION_ID",
+        "predicted_label": "TRANSACTION_ID",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "TRANSACTION_ID",
+            "phrase": "\u0932\u0947\u0928\u0926\u0947\u0928 \u0915\u093e \u0938\u0902\u0926\u0930\u094d\u092d \u0915\u094d\u0930\u092e\u093e\u0902\u0915",
+            "direction": "left",
+            "distance": 0
+          }
+        ]
+      },
+      {
+        "id": "MSG_019",
+        "start": 15,
+        "end": 26,
+        "expected": "PHONE",
+        "predicted_label": "PHONE",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "PHONE",
+            "phrase": "\u0938\u0902\u0926\u0947\u0936",
+            "direction": "right",
+            "distance": 1
+          }
+        ]
+      },
+      {
+        "id": "MSG_021",
+        "start": 17,
+        "end": 27,
+        "expected": "PHONE",
+        "predicted_label": "UNKNOWN",
+        "reason": "no_cue",
+        "evidence": []
+      },
+      {
+        "id": "MSG_023",
+        "start": 34,
+        "end": 45,
+        "expected": "PHONE",
+        "predicted_label": "UNKNOWN",
+        "reason": "no_cue",
+        "evidence": []
+      },
+      {
+        "id": "MSG_024",
+        "start": 25,
+        "end": 35,
+        "expected": "ORDER_ID",
+        "predicted_label": "ORDER_ID",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "ORDER_ID",
+            "phrase": "\u0911\u0930\u094d\u0921\u0930",
+            "direction": "left",
+            "distance": 0
+          }
+        ]
+      },
+      {
+        "id": "MSG_026",
+        "start": 15,
+        "end": 26,
+        "expected": "PHONE",
+        "predicted_label": "UNKNOWN",
+        "reason": "no_cue",
+        "evidence": []
+      },
+      {
+        "id": "MSG_027",
+        "start": 38,
+        "end": 48,
+        "expected": "PHONE",
+        "predicted_label": "UNKNOWN",
+        "reason": "no_cue",
+        "evidence": []
+      },
+      {
+        "id": "MSG_028",
+        "start": 30,
+        "end": 42,
+        "expected": "TRANSACTION_ID",
+        "predicted_label": "TRANSACTION_ID",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "TRANSACTION_ID",
+            "phrase": "transaction reference",
+            "direction": "left",
+            "distance": 0
+          }
+        ]
+      },
+      {
+        "id": "MSG_030",
+        "start": 8,
+        "end": 18,
+        "expected": "ORDER_ID",
+        "predicted_label": "ORDER_ID",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "ORDER_ID",
+            "phrase": "order",
+            "direction": "left",
+            "distance": 0
+          }
+        ]
+      },
+      {
+        "id": "MSG_030",
+        "start": 43,
+        "end": 53,
+        "expected": "PHONE",
+        "predicted_label": "PHONE",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "PHONE",
+            "phrase": "\u092b\u093c\u094b\u0928",
+            "direction": "right",
+            "distance": 3
+          }
+        ]
+      },
+      {
+        "id": "MSG_031",
+        "start": 13,
+        "end": 23,
+        "expected": "PHONE",
+        "predicted_label": "PHONE",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "PHONE",
+            "phrase": "\u092b\u094b\u0928\u0935\u0930",
+            "direction": "left",
+            "distance": 0
+          }
+        ]
+      },
+      {
+        "id": "MSG_031",
+        "start": 56,
+        "end": 68,
+        "expected": "TRANSACTION_ID",
+        "predicted_label": "TRANSACTION_ID",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "TRANSACTION_ID",
+            "phrase": "utr",
+            "direction": "left",
+            "distance": 0
+          }
+        ]
+      },
+      {
+        "id": "MSG_032",
+        "start": 40,
+        "end": 52,
+        "expected": "TRANSACTION_ID",
+        "predicted_label": "TRANSACTION_ID",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "TRANSACTION_ID",
+            "phrase": "utr",
+            "direction": "left",
+            "distance": 0
+          }
+        ]
+      },
+      {
+        "id": "MSG_033",
+        "start": 18,
+        "end": 29,
+        "expected": "PHONE",
+        "predicted_label": "PHONE",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "PHONE",
+            "phrase": "\u09ac\u09be\u09b0\u09cd\u09a4\u09be",
+            "direction": "right",
+            "distance": 1
+          }
+        ]
+      },
+      {
+        "id": "MSG_034",
+        "start": 7,
+        "end": 17,
+        "expected": "ORDER_ID",
+        "predicted_label": "ORDER_ID",
+        "reason": "matched",
+        "evidence": [
+          {
+            "label": "ORDER_ID",
+            "phrase": "\u0b86\u0bb0\u0bcd\u0b9f\u0bb0\u0bcd",
+            "direction": "left",
+            "distance": 0
+          }
+        ]
+      },
+      {
+        "id": "MSG_035",
+        "start": 34,
+        "end": 45,
+        "expected": "PHONE",
+        "predicted_label": "UNKNOWN",
+        "reason": "no_cue",
+        "evidence": []
+      },
+      {
+        "id": "MSG_051",
+        "start": 14,
+        "end": 23,
+        "expected": "ORDER_ID",
+        "predicted_label": null,
+        "reason": "missed",
+        "evidence": []
+      }
+    ]
+  }
+}
