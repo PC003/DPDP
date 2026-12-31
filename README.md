@@ -604,7 +604,7 @@ curl -sS http://127.0.0.1:8000/v1/chat \
    `destination` and `policy` in the JSON response. Counts include only
    replacements. Compare the request ID to the terminal audit event.
    The event includes destination, counts, policy and HTTP status. It omits
-   message text and replies. The app does not persist requests to a database.
+   message text and replies. Step 23B also saves this metadata in SQLite.
 
 Invalid payloads return 422 without echoing the body. A redaction failure
 returns 503 and stops forwarding. A mock failure or invalid reply returns 502.
@@ -663,6 +663,70 @@ return 502 and 504 before streaming begins. Run
 `.venv/bin/python -m pytest -q tests/test_completions.py` to inspect the
 [SDK and forwarding tests](tests/test_completions.py).
 
+## Step 23A · Initialize the SQLite audit database
+
+From the project root, run the optional setup command and inspect the database.
+It uses Python's built-in SQLite driver and requires SQLite 3.37+ for strict tables.
+
+```sh
+.venv/bin/python -m app.storage.audit
+sqlite3 -readonly var/audit.sqlite3 '.tables'
+sqlite3 -readonly var/audit.sqlite3 '.schema'
+```
+
+1. [Database setup](app/storage/audit.py) creates the local file with schema
+   version 1. Running it again keeps existing records. Git ignores the file
+   and SQLite journal files. Gateway startup also runs this setup.
+2. [Schema](app/storage/schema.sql) stores one row per request in `audit_events`.
+   It contains a server-generated UUID, UTC time, destination, policy, HTTP
+   status and latency in milliseconds. Invalid inputs can have a null policy.
+   There are no fields for prompts, replies, API keys or raw identifiers.
+3. A count such as `{"PHONE": 2, "UPI": 1}` maps to two rows in
+   `audit_redaction_counts` sharing the same request ID. Only registered
+   labels and positive integer counts are accepted. A request with no
+   replacements needs no count rows.
+4. Use `audit_connection()` for each transaction. It enables foreign keys so
+   deleting a request also removes its counts. An error rolls back the entire
+   transaction. The [tests](tests/test_audit_storage.py) demonstrate this
+   on temporary files. The deletion API is planned for Step 23C.
+
+Run `.venv/bin/python -m pytest -q tests/test_audit_storage.py` to review the schema checks.
+
+## Step 23B · Trace an automatic audit write
+
+With the [local gateway running](#run-the-privacy-gateway), send a synthetic
+request. Match the response's `X-Request-ID` with the rows from this query.
+
+```sh
+curl -i http://127.0.0.1:8000/v1/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"message":"UPI asha@demo, फोन ९८७६५४३२१०. Refund pending."}'
+
+sqlite3 -readonly -header -column var/audit.sqlite3 '
+  SELECT request_id, created_at, destination, policy, status_code, latency_ms,
+         entity_type, count
+  FROM audit_events LEFT JOIN audit_redaction_counts USING (request_id)
+  ORDER BY created_at DESC, request_id DESC, entity_type LIMIT 10;'
+```
+
+1. [Middleware](app/main.py) records one event for each POST to `/v1/chat`
+   or `/v1/chat/completions`, including invalid input and gateway failures.
+   Destination is the configured target even if forwarding was blocked.
+   Latency measures processing until response headers are ready, excluding
+   the SQLite write and streaming delivery.
+2. [record_event](app/storage/audit.py) writes the event and all replacement
+   counts in a single transaction on a worker thread. The sample shows PHONE
+   and UPI with the same ID. Chats with no replacements have no child rows.
+3. The middleware waits for commit before returning `X-Audit-Status: stored`.
+   Startup fails if database setup fails. If a later write fails, the response
+   keeps its original status and returns `X-Audit-Status: unavailable`. The
+   terminal logs the request ID and `audit_write_failed`. The gateway never
+   repeats the LLM call to recover an audit write.
+
+Run `.venv/bin/python -m pytest -q tests/test_audit_middleware.py tests/test_audit_storage.py`
+for the [integration checks](tests/test_audit_middleware.py) and schema tests.
+They use temporary databases.
+
 ## Project layout
 
 | Directory | V1 responsibility |
@@ -676,6 +740,7 @@ return 502 and 504 before streaming begins. Run
 | `app/detectors/presidio_recognizers.py` | Expose registered Unicode-aware rules to Presidio |
 | `app/models/` | Define entity spans and gateway request and response models |
 | `app/services/` | Resolve overlaps, apply policies, redact text and forward the result |
+| `app/storage/` | Initialize the SQLite audit schema and manage transactions |
 | `datasets/` | Keep synthetic development and evaluation messages separate |
 | `tools/` | Local annotation server, browser editor and context dataset builder |
 | `tests/` | Check individual cases with `python -m pytest` from the project root |

@@ -8,16 +8,9 @@ from uuid import UUID
 import pytest
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from fastapi.testclient import TestClient
 
 from app import main
 from app.services import gateway
-
-
-@pytest.fixture
-def client():
-    with TestClient(main.app) as client:
-        yield client
 
 
 @pytest.fixture

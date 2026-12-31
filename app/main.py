@@ -4,7 +4,9 @@ import asyncio
 import json
 import logging
 from collections import Counter
+from contextlib import asynccontextmanager
 from pathlib import Path
+from time import perf_counter_ns
 from typing import Literal
 from uuid import uuid4
 
@@ -18,9 +20,18 @@ from app.models.gateway import ChatRequest, ChatResponse
 from app.policy import PrivacyPolicy
 from app.services.gateway import DESTINATION, forward_conversation, forward_to_mock
 from app.services.redactor import redact, redact_conversation
+from app.storage import audit as audit_store
 
 
-app = FastAPI(title="DPDP Shield", version="1.0", description="Local demo. Use synthetic text only.")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await asyncio.to_thread(audit_store.initialize_database, app.state.audit_path)
+    yield
+
+
+app = FastAPI(title="DPDP Shield", version="1.0", description="Local demo. Use synthetic text only.",
+              lifespan=lifespan)
+app.state.audit_path = audit_store.DEFAULT_PATH
 policies = {name: PrivacyPolicy.from_profile(name) for name in ("payments", "strict")}
 audit = logging.getLogger("uvicorn.error.dpdp.audit")
 COMPLETIONS_PATH = "/v1/chat/completions"
@@ -29,18 +40,45 @@ COMPLETIONS_PATH = "/v1/chat/completions"
 @app.middleware("http")
 async def request_metadata(request: Request, call_next):
     request.state.request_id = uuid4()
-    response = await call_next(request)
+    is_chat = request.method == "POST" and request.url.path in {"/v1/chat", COMPLETIONS_PATH}
+    started = perf_counter_ns()
+    try:
+        response = await call_next(request)
+    except Exception:
+        if not is_chat:
+            raise
+        # Never expose an unexpected exception or its input in a chat response.
+        if request.url.path == COMPLETIONS_PATH:
+            response = completion_error(500, "Gateway error.", "internal_error")
+        else:
+            response = JSONResponse(status_code=500, content={
+                "detail": "Gateway error.", "request_id": str(request.state.request_id),
+            })
+
     response.headers["X-Request-ID"] = str(request.state.request_id)
     response.headers["Cache-Control"] = "no-store"
-    if request.method == "POST" and request.url.path in {"/v1/chat", COMPLETIONS_PATH}:
+    if is_chat:
+        # Measure until response headers are ready, before SQLite and SSE delivery.
+        latency_ms = (perf_counter_ns() - started) // 1_000_000
         # Never log bodies, request headers, query strings or exception messages.
-        audit.info(json.dumps({
+        event = {
             "request_id": str(request.state.request_id),
             "destination": DESTINATION,
             "policy": getattr(request.state, "policy", None),
             "redaction_counts": getattr(request.state, "counts", {}),
             "status": response.status_code,
-        }))
+        }
+        audit.info(json.dumps(event))
+        try:
+            await asyncio.to_thread(
+                audit_store.record_event, request.app.state.audit_path, latency_ms=latency_ms, **event,
+            )
+        except Exception:
+            # Forwarding may already have succeeded. Avoid a retry of the LLM call.
+            audit.error(json.dumps({"request_id": event["request_id"], "error": "audit_write_failed"}))
+            response.headers["X-Audit-Status"] = "unavailable"
+        else:
+            response.headers["X-Audit-Status"] = "stored"
     return response
 
 

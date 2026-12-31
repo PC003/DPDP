@@ -91,7 +91,9 @@ byId("chat").addEventListener("submit", async event => {
       method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({message, policy})
     });
     const data = await response.json();
-    byId("requestId").textContent = "Request ID  " + response.headers.get("X-Request-ID");
+    const audit = response.headers.get("X-Audit-Status") === "stored"
+      ? "Audit metadata saved locally" : "Audit storage unavailable";
+    byId("requestId").textContent = "Request ID  " + response.headers.get("X-Request-ID") + " · " + audit;
     if (!response.ok) {
       byId("error").textContent = data.detail;
       byId("status").textContent = "HTTP " + response.status;

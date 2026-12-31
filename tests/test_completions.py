@@ -8,7 +8,6 @@ from uuid import UUID
 import httpx
 import pytest
 from fastapi import FastAPI, Request
-from fastapi.testclient import TestClient
 from openai import AsyncOpenAI, BadRequestError
 
 from app import main
@@ -20,12 +19,6 @@ PATH = "/v1/chat/completions"
 
 def chat(text="Refund pending", **options):
     return {"model": "dpdp-mock", "messages": [{"role": "user", "content": text}], **options}
-
-
-@pytest.fixture
-def client():
-    with TestClient(main.app) as client:
-        yield client
 
 
 @pytest.fixture
@@ -42,10 +35,10 @@ def received(monkeypatch):
     return calls
 
 
-def test_sdk_model_discovery_regular_streaming_and_error():
+def test_sdk_model_discovery_regular_streaming_and_error(audit_path):
     async def exercise():
         http = httpx.AsyncClient(transport=httpx.ASGITransport(app=main.app), trust_env=False)
-        async with AsyncOpenAI(
+        async with main.app.router.lifespan_context(main.app), AsyncOpenAI(
             api_key="local-demo", base_url="http://gateway.test/v1",
             http_client=http, max_retries=0,
         ) as sdk:
