@@ -3,6 +3,7 @@
 import asyncio
 import json
 import logging
+import sqlite3
 from collections import Counter
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -14,6 +15,7 @@ from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 
+from app.audit_api import router as audit_router
 from app.completions import completion_error, completion_response
 from app.models.completions import CompletionRequest
 from app.models.gateway import ChatRequest, ChatResponse
@@ -32,6 +34,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="DPDP Shield", version="1.0", description="Local demo. Use synthetic text only.",
               lifespan=lifespan)
 app.state.audit_path = audit_store.DEFAULT_PATH
+app.include_router(audit_router)
 policies = {name: PrivacyPolicy.from_profile(name) for name in ("payments", "strict")}
 audit = logging.getLogger("uvicorn.error.dpdp.audit")
 COMPLETIONS_PATH = "/v1/chat/completions"
@@ -82,9 +85,18 @@ async def request_metadata(request: Request, call_next):
     return response
 
 
+@app.exception_handler(sqlite3.Error)
+async def unavailable_storage(request: Request, exc: sqlite3.Error):
+    return JSONResponse(status_code=503, content={"detail": "Audit storage unavailable."})
+
+
 @app.exception_handler(RequestValidationError)
 async def invalid_request(request: Request, exc: RequestValidationError):
     # FastAPI's default validation response can echo the submitted input.
+    if request.url.path == "/v1/audit" or request.url.path.startswith("/v1/audit/"):
+        return JSONResponse(status_code=422, content={
+            "detail": "Use a UUIDv4 request ID, limit from 1 to 100 and a nonnegative offset.",
+        })
     if request.url.path == COMPLETIONS_PATH:
         return completion_error(
             400, "Use dpdp-mock with 1–32 text messages, supported options and a valid policy.",

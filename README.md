@@ -39,6 +39,8 @@ Use synthetic data only. Detectors can miss identifiers. The single-message demo
 the processed message for inspection, so any missed text is also visible to
 the caller and the mock. See [Step 21](#step-21--trace-a-gateway-request)
 for the request flow and [Step 22](#step-22--use-the-openai-python-sdk) for the SDK proxy.
+To enable protected audit management, follow [Step 23C](#step-23c--review-and-delete-audit-events)
+before starting the server.
 
 ## Review or add labels
 
@@ -610,8 +612,8 @@ Invalid payloads return 422 without echoing the body. A redaction failure
 returns 503 and stops forwarding. A mock failure or invalid reply returns 502.
 The mock call has a five-second deadline and returns 504 on timeout.
 
-Only requests sent to this gateway go through redaction. The demo has no
-authentication or external provider integration. Keep it bound to loopback.
+Only requests sent to this gateway go through redaction. The chat endpoints
+are unauthenticated and use the local mock. Keep the demo bound to loopback.
 Send messages in the JSON body
 and keep access logging disabled to avoid recording query strings.
 
@@ -666,7 +668,7 @@ return 502 and 504 before streaming begins. Run
 ## Step 23A · Initialize the SQLite audit database
 
 From the project root, run the optional setup command and inspect the database.
-It uses Python's built-in SQLite driver and requires SQLite 3.37+ for strict tables.
+Use Python's built-in SQLite driver with SQLite 3.38+ and JSON functions enabled.
 
 ```sh
 .venv/bin/python -m app.storage.audit
@@ -688,7 +690,7 @@ sqlite3 -readonly var/audit.sqlite3 '.schema'
 4. Use `audit_connection()` for each transaction. It enables foreign keys so
    deleting a request also removes its counts. An error rolls back the entire
    transaction. The [tests](tests/test_audit_storage.py) demonstrate this
-   on temporary files. The deletion API is planned for Step 23C.
+   on temporary files. Step 23C exposes this operation through a protected route.
 
 Run `.venv/bin/python -m pytest -q tests/test_audit_storage.py` to review the schema checks.
 
@@ -727,11 +729,51 @@ Run `.venv/bin/python -m pytest -q tests/test_audit_middleware.py tests/test_aud
 for the [integration checks](tests/test_audit_middleware.py) and schema tests.
 They use temporary databases.
 
+## Step 23C · Review and delete audit events
+
+The [audit router](app/audit_api.py) uses a single local admin bearer token for
+all audit records. Anyone with that token can read and delete any event.
+Keep it private. The chat SDK's dummy key and a request ID do not grant access.
+
+For local setup on macOS or Linux, create a private token once and pass it
+to the server at startup. The app reads `DPDP_AUDIT_TOKEN` from the environment.
+The optional local file is ignored by Git. Omit the token to disable audit
+management (503). Chat and automatic logging continue to work.
+
+```sh
+.venv/bin/python -m app.storage.audit
+if [ ! -e var/audit.token ]; then
+  (umask 077 && .venv/bin/python -c 'import secrets; print(secrets.token_urlsafe(32))' > var/audit.token)
+fi
+DPDP_AUDIT_TOKEN="$(cat var/audit.token)" .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+1. In a second terminal on macOS, run `pbcopy < var/audit.token`. In
+   [Swagger](http://127.0.0.1:8000/docs), click **Authorize** and paste just
+   the token into **AuditToken**. Outside Swagger, send it in the
+   `Authorization: Bearer <token>` header. Missing or incorrect credentials
+   return 401 when access is enabled.
+2. Send a new synthetic chat using the [demo](http://127.0.0.1:8000/) and
+   copy its request ID. Use this test ID for the following steps.
+3. Try `GET /v1/audit?limit=20&offset=0` and `GET /v1/audit/{request_id}`.
+   Pages contain up to 100 events, ordered by UTC timestamp and then ID,
+   newest first. Each event includes its redaction counts. The response
+   header identifies this API call. The JSON request ID identifies the chat.
+4. `DELETE /v1/audit/{request_id}` permanently removes that SQLite event and
+   its linked count rows. The receipt counts rows, so two PHONE replacements
+   and one UPI replacement remove two count rows. A repeat lookup or delete
+   returns 404. The operation does not erase terminal output, backups or
+   copies outside this database. Log out of Swagger after testing.
+
+Run `.venv/bin/python -m pytest -q tests/test_audit_api.py` for
+[isolated authorization, pagination, deletion and rollback tests](tests/test_audit_api.py).
+
 ## Project layout
 
 | Directory | V1 responsibility |
 | --- | --- |
 | `app/main.py`, `app/demo.html` | Serve the FastAPI gateway, audit metadata and interactive demo |
+| `app/audit_api.py` | Protect audit list, lookup and deletion with an admin token |
 | `app/mock_llm.py` | Respond to processed prompts in a separate private ASGI app |
 | `app/preprocessing/` | Normalize Unicode digits and extract context for each numeric candidate |
 | `app/detectors/regex/` | Find registered identifiers using format and local context rules |

@@ -1,5 +1,6 @@
-"""SQLite setup and transactional writes for gateway audit metadata."""
+"""SQLite setup, transactional writes and request-level audit operations."""
 
+import json
 import sqlite3
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
@@ -54,6 +55,48 @@ def record_event(
                VALUES (?, ?, ?)""",
             [(request_id, label, count) for label, count in redaction_counts.items()],
         )
+
+
+# Aggregate per request so multiple entity types never split across pages.
+# SQLite returns an empty JSON object for events without replacements.
+_EVENT_SELECT = """
+    SELECT e.request_id, e.created_at, e.destination, e.policy, e.status_code, e.latency_ms,
+           (SELECT json_group_object(c.entity_type, c.count)
+              FROM audit_redaction_counts AS c
+             WHERE c.request_id = e.request_id) AS redaction_counts
+      FROM audit_events AS e
+"""
+
+
+def _event(row: sqlite3.Row) -> dict:
+    return {**row, "redaction_counts": json.loads(row["redaction_counts"])}
+
+
+def list_events(path: Path, *, limit: int, offset: int) -> tuple[list[dict], int]:
+    """Count and read a page in the same SQLite snapshot."""
+    with audit_connection(path) as db:
+        total = db.execute("SELECT COUNT(*) FROM audit_events").fetchone()[0]
+        rows = db.execute(
+            _EVENT_SELECT + " ORDER BY e.created_at DESC, e.request_id DESC LIMIT ? OFFSET ?",
+            (limit, offset),
+        )
+        return [_event(row) for row in rows], total
+
+
+def get_event(path: Path, request_id: str) -> dict | None:
+    with audit_connection(path) as db:
+        row = db.execute(_EVENT_SELECT + " WHERE e.request_id = ?", (request_id,)).fetchone()
+        return _event(row) if row else None
+
+
+def delete_event(path: Path, request_id: str) -> int | None:
+    """Return the number of cascaded count rows, or None if the event was absent."""
+    with audit_connection(path) as db:
+        deleted = db.execute("DELETE FROM audit_events WHERE request_id = ?", (request_id,))
+        if deleted.rowcount == 0:
+            return None
+        # This fresh connection only changes the parent row and its FK children.
+        return db.total_changes - deleted.rowcount
 
 
 if __name__ == "__main__":

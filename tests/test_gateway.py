@@ -33,6 +33,7 @@ def test_demo_and_health_are_public_but_mock_route_is_private(client):
     assert client.post("/generate", json={"message": "hello"}).status_code == 404
     assert set(client.get("/openapi.json").json()["paths"]) == {
         "/health", "/v1/chat", "/v1/chat/completions", "/v1/models",
+        "/v1/audit", "/v1/audit/{request_id}",
     }
 
 

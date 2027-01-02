@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 /var/audit.sqlite3
 /var/audit.sqlite3-*
+/var/audit.token
